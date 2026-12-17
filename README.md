@@ -32,8 +32,30 @@ To develop a C program using the static storage class in a function with a param
   Repeat Step 6 for all function calls.
 ### Step 8:
   Stop
-# Program:
+## Program:
+```c
+#include <stdio.h>
+void display(int n){
+    static float x = 100.25;
+    int i;
+    for(i = 1; i <= n; i++){
+        x = x + 1.25;
+        printf("%.2f ", x);
+        x = x + 100;
+    }
+}
+int main(){
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    display(n);
+    return 0;
+}
+```
 # Output:
+
+<img width="1912" height="917" alt="exp-6(1)" src="https://github.com/user-attachments/assets/b63c69bc-a3dd-48c0-ad44-9939cd550775" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -78,8 +100,46 @@ Thus, the program was implemented and executed successfully, and the required ou
   Display the result.
 ### Step 11:
   Stop
-# Program:
+## Program:
+```c
+#include <stdio.h>
+int add(int a, int b){
+    return a + b;
+}
+int sub(int a, int b){
+    return a - b;
+}
+int mul(int a, int b){
+    return a * b;
+}
+int div(int a, int b){
+    return a / b;
+}
+int main(){
+    int a, b, ch, result;
+    int (*fp)(int, int);
+    printf("Enter two numbers: ");
+    scanf("%d%d", &a, &b);
+    printf("1.Add 2.Sub 3.Mul 4.Div\n");
+    printf("Enter choice: ");
+    scanf("%d", &ch);
+    if(ch == 1)
+        fp = add;
+    else if(ch == 2)
+        fp = sub;
+    else if(ch == 3)
+        fp = mul;
+    else
+        fp = div;
+
+    result = fp(a, b);
+    printf("Result = %d", result);
+    return 0;
+}
+```
 # Output:
+<img width="1901" height="917" alt="image" src="https://github.com/user-attachments/assets/40a30c72-0188-4369-bcb2-b97076338190" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,11 +179,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Print the details of employee(s) whose salary matches `high`:  
   - **Step 9.1:** Loop through all employees.  
-  - **Step 9.2:** If employee salary equals `high`, print employee number, name, and salary.
+  - **Step 9.2:** If employee salary equals `high`, print employee#include <stdio.h>
+ number, name, and salary.
 ### Step 10:
   Stop
-# Program:
+## Program:
+```c
+struct employee{
+    int no;
+    char name[20];
+    float salary;
+};
+int main(){
+    struct employee e[10];
+    int n, i, max = 0;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for(i = 0; i < n; i++){
+        printf("Enter number, name and salary: ");
+        scanf("%d %s %f", &e[i].no, e[i].name, &e[i].salary);
+
+        if(e[i].salary > e[max].salary)
+            max = i;
+    }
+    printf("Highest salary employee:\n");
+    printf("%d %s %.2f", e[max].no, e[max].name, e[max].salary);
+
+    return 0;
+}
+```
 # Output:
+<img width="1907" height="917" alt="image" src="https://github.com/user-attachments/assets/75c62cce-6321-424c-b4dd-5ca7e8260fa6" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -165,8 +252,28 @@ Thus, the program was implemented and executed successfully, and the required ou
   Display the calculated age (years, months, and days) in the `main` function.
 ### Step 9:
   Stop
-# Program:
+## Program:
+```c
+#include <stdio.h>
+struct date{
+    int day, month, year;
+};
+void age(struct date *d){
+    int age;
+    age = 2026 - d->year;
+    printf("Present age = %d", age);
+}
+int main(){
+    struct date d;
+    printf("Enter date of birth (DD MM YYYY): ");
+    scanf("%d%d%d", &d.day, &d.month, &d.year);
+    age(&d);
+    return 0;
+}
+```
 # Output:
+<img width="1912" height="910" alt="image" src="https://github.com/user-attachments/assets/99791d03-5f2b-458c-bdb9-aa14738c0936" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -201,8 +308,26 @@ Thus, the program was implemented and executed successfully, and the required ou
   Access and print the same value using the pointer `ptr` in character format.
 ### Step 10:
   Stop
-# Program:
+## Program:
+```c
+#include <stdio.h>
+union data{
+    int i;
+    char c;
+};
+int main(){
+    union data u;
+    union data *p;
+    p = &u;
+    p->i = 65;
+    printf("Integer = %d\n", p->i);
+    printf("Character = %c\n", p->c);
+    return 0;
+}
+```
 # Output:
+<img width="1910" height="916" alt="image" src="https://github.com/user-attachments/assets/1f7a8235-1d0e-48e3-9cd6-d12a01a3f7f9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
